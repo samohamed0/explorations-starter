@@ -35,16 +35,41 @@ The final submission deadline is firm.
 
 ## Proposal
 
-Meet briefly with an instructor to discuss your idea before submitting, you can find the google form for proposals on Moodle.
+We will create a sustainability tracker app that incentivizes users to be more eco-friendly by tracking their ecology-related actions.
+
+Program starts with:
+List of positive sustainability-related actions - 
+List of negative sustainability-related actions
+A formula to calculate a rating of how sustainable the user has been 
+Time-sensitive database (Tracks actions and records what day actions were entered)
+User can:
+Index new positive and negative actions into the list of already existing actions
+Input new positive and negative actions + the date the actions occurred
 
 ## Design
 
-Submit a design plan on Moodle. Include your team members, project name, and a short description. Cover the following:
+main.py - displays the main app interface
+		Menu - Add Action, View Actions, Edit Actions, View Sustainability Score
+	user_input() - allows the user to click on things and the program will validate the choice and send them to the desired location in the program 
+	view_act() - sends user to the list of predefined positive and negative actions that the app has
+	add_posact() - allows users to edit and add actions to the positive list
+add_negact() - allows users to edit and add actions to the negative list
+memory.py - collects user information
+	log_act() - allows users to enter a positive or negative action
+	log_date() - allows users to enter the date the action occurred
+calculation.py - creates sustainability score
+	calc_score() - calculates the lifetime score of a user
+	calc_daily() - calculates the score for a user on a given date
+	display_score() - shows user their score when prompted
+database.py - since we have time related long term data we will store it in JSON 
+	save_act() - stores user-updated positive and negative lists
+	save_user() - stores user data; action, date, action score, accumulated score
+	load_act() - calls stored user-updated list of actions to display to user	
+load_user() - calls stored user data as a log to display to user
 
-- **Program structure.** List the Python modules you expect to create and the main functions each will contain. Include a diagram showing how the pieces fit together.
-- **User experience.** Walk through what a user will do and what the program will display in response. You can sketch screens, menus, or terminal output.
-- **Data.** Identify information the program will need again later and describe how you plan to store and retrieve it.
-- **Team workflow.** Explain how you’ll work together and use GitHub. Include when you plan to meet in and outside class.
+Workflow: Working on Saudia’s computer together, meeting bidaily. We will meet in the library at 5 pm any day we meet. 
+
+Users will be able to log actions, enter dates, request to see daily scores and all time scores, edit the list of positive and negative actions, and see the most recently saved list of positive and negative actions. 
 
 ## Prototypes and final submission
 
